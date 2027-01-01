@@ -5,7 +5,7 @@ using BigBooks.API.Providers;
 using BigBooks.API.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Serilog;
 using System.Reflection;
 using System.Security.Claims;
@@ -69,7 +69,7 @@ builder.Services.AddSwaggerGen(setupAction =>
         Description = "Imaginary on-line bookstore interface"
     });
 
-    setupAction.AddSecurityDefinition("BigBooksApiAuth", new()
+    setupAction.AddSecurityDefinition("BigBooksApiAuth", new OpenApiSecurityScheme()
     {
         Type = SecuritySchemeType.Http,
         Scheme = "Bearer",

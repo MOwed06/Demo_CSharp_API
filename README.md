@@ -25,21 +25,18 @@ I will continue to evolve this project as my bandwidth allows. I will keep the m
 ### BigBooks.API
 
 - The project leverages a typical Web API pattern.
-
   - Controller layer is intentionally light-weight
   - Provider layer resolves data transformation and db interactions
   - Dto objects exchanged with controllers
   - Simplified token authorization
 
 - AccountsController vs UsersController
-
   - Under-the-Hood, both the AccountsController and UsersController leverage the UsersProvider
   - As implemented, these controllers differ by authorization
     - Only an admin user (with "AccountsAccess) may globally view/add/modify Accounts
     - Any user my view their own User details via the UsersController
 
 - Intentional complexities
-
   - The following object must possess valid Guid:
     - AccountDepositDto.Confirmation
     - BookAddUpdateDto.Isbn
@@ -47,7 +44,6 @@ I will continue to evolve this project as my bandwidth allows. I will keep the m
   - UserAddUpdateDto.UserEmail must a unique, valid email
 
 - Error handling
-
   - By design (for testing), failed API requests will return the error content in the message body
 
 - SQLite database, Resources/BigBooks.db
@@ -98,6 +94,9 @@ Things yet to do ...
 
 <br>
 
-## Launch Command Line
+## Demo Sequence
 
-dotnet run --launch-profile https
+- From command prompt, navigate to ../Demo_CSharp_API/src/BigBooks.API
+- Execute `dotnet run --launch-profile https`
+- Use Postman to iteract with BookBooks API
+  - Authentication required for most API (refer to BookBooks/Authentication/POST Auth_Customer)
