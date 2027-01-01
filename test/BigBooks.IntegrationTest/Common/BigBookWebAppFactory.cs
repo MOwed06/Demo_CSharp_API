@@ -2,8 +2,10 @@ using BigBooks.API.Entities;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace BigBooks.IntegrationTest.Common
 {
@@ -43,6 +45,7 @@ namespace BigBooks.IntegrationTest.Common
                 var applicationDbContext = services
                     .SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<BigBookDbContext>));
                 services.Remove(applicationDbContext);
+                services.RemoveAll<IDbContextOptionsConfiguration<BigBookDbContext>>();
 
                 // build in-memory db context
                 services.AddDbContextFactory<BigBookDbContext>(options =>
