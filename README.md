@@ -92,15 +92,7 @@ I will continue to evolve this project as my bandwidth allows. I will keep the m
 
 ### Feature Roadmap
 
-Things yet to do ...
-
-1. Lots more unit tests
-1. Delete Account
-   - delete AppUser transactions
-   - modify user's bookreviews to become Anonymous
-1. Apply pagination to controller responses
-1. Add refund transaction
-1. Add tranaction for account creation, account deactivation, re-activation
+Planned improvements are listed in [FeatureRoadmap.md](docs/FeatureRoadmap.md).
 
 <br>
 
@@ -108,5 +100,7 @@ Things yet to do ...
 
 - From command prompt, navigate to ../Demo_CSharp_API/src/BigBooks.API
 - Execute `dotnet run --launch-profile https`
-- Use Postman to iteract with BookBooks API
-  - Authentication required for most API (refer to BookBooks/Authentication/POST Auth_Customer)
+- Swagger is available at https://localhost:7119/swagger
+  - Swagger is primarily intended to show the endpoint definitions. Use Postman to exercise the API.
+- Use Postman to interact with BigBooks API
+  - Authentication required for most API (refer to BigBooks/Authentication/POST Auth_Customer)
