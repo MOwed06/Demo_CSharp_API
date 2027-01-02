@@ -2,7 +2,7 @@
 
 The goal is to grow BigBooks from an API into a small full application with a Blazor UI and Playwright UI tests. BigBooks is a demonstration project. It is not intended for deployment.
 
-Items are listed in priority order. Unit tests are added with each item.
+Items are listed in priority order. Expand unit test coverage.
 
 <br>
 
