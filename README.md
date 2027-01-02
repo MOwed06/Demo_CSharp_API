@@ -67,16 +67,26 @@ I will continue to evolve this project as my bandwidth allows. I will keep the m
   - Providers
   - Models
 - InMemory DbContext created for each test case.
-  - Refer to BigBookTest.cs constructor
+  - Refer to BookStoreTest.cs constructor
 
 <br>
 
 ### BigBooks.IntegrationTest
 
-- xunit project demonstrating end-to-end message scenarios leveraging an in-memory database and a WebApplicationFactory design pattern.
+- xunit project demonstrating end-to-end message scenarios leveraging a SQLite in-memory database and a WebApplicationFactory design pattern.
+- These tests differ in kind from the unit tests. They exercise every layer of the API, from HTTP request to a real SQL engine which enforces foreign keys.
+  - By contrast, the unit tests call individual classes directly, so they do not cover routing, authorization policies, or database rules such as foreign keys.
+  - Each test creates its own database from the seed data of BigBookDbContext.cs. Resources/BigBooks.db is not used.
 - This example is significant not for the coverage it provides (which is small), but rather for the manner of test execution.
   - BigBookWebAppFactory.cs, ConfigureWebHost() adjusts the service and configuration of the source WebApplication to spawn an internal, temporary TestServer for testing.
   - The HttpRequests of MessageTest.cs target the TestServer to exercise system-level behaviors of the source project.
+- The integration tests must be run manually. They are not part of the GitHub Actions build, which only runs the unit tests.
+  - The integration tests could potentially include slower-running tests, which ideally would be executed only by a release build.
+- To run the integration tests, execute the following from the repo root (requires the .NET 10 SDK):
+
+  ```
+  dotnet test test/BigBooks.IntegrationTest --logger "console;verbosity=detailed"
+  ```
 
 <br>
 

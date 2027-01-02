@@ -1,8 +1,11 @@
 using BigBooks.API.Authentication;
 using BigBooks.API.Core;
+using BigBooks.API.Entities;
 using BigBooks.API.Models;
 using BigBooks.IntegrationTest.Common;
 using DataMaker;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using System.Net;
 
 namespace BigBooks.IntegrationTest
@@ -307,6 +310,36 @@ namespace BigBooks.IntegrationTest
 
                 Assert.Equal(EXPECTED_BOOK_STOCK, obsBookQty);
                 Assert.Equal(EXPECTED_USER_WALLET, obsUserWallet);
+            }
+        }
+
+        /// <summary>
+        /// Confirm the test database enforces foreign keys.
+        /// The EF Core in-memory provider would accept this invalid review.
+        /// </summary>
+        [Fact]
+        public void ConfirmForeignKeyEnforced()
+        {
+            // arrange
+            const int INVALID_BOOK_KEY = 99999;
+            const string EXPECTED_ERROR = "FOREIGN KEY constraint failed";
+
+            using (var ctx = _appFactory.CreateTestDbContext())
+            {
+                ctx.BookReviews.Add(new BookReview
+                {
+                    BookKey = INVALID_BOOK_KEY,
+                    Score = 5,
+                    ReviewDate = DateTime.UtcNow
+                });
+
+                // act
+                var obs = Assert.Throws<DbUpdateException>(() => ctx.SaveChanges());
+
+                // assert
+                var innerException = Assert.IsType<SqliteException>(obs.InnerException);
+                WriteToOutput(innerException.Message);
+                Assert.Contains(EXPECTED_ERROR, innerException.Message);
             }
         }
     }
