@@ -22,6 +22,9 @@ Items are listed in priority order. Expand unit test coverage.
 1. Add missing details to list responses
    - price and stock status in the book list
    - book title in the transaction list
+1. Populate BigBooks.db with a larger set of data, then retire DataMaker
+   - replace the random values in the integration tests with fixed values
+   - remove the DataMaker project
 1. Add `GET /api/books`
    - optional genre and author filters
    - pagination: page number, page size, total count

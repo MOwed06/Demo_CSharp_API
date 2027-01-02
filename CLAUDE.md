@@ -8,6 +8,7 @@ BigBooks is a demonstration Web API for a hypothetical on-line book store. It sh
 ## Working Style
 
 - Do what was asked, and no more. Suggest extra work instead of doing it.
+- If a request includes "explain" or "review", do not change any files. Respond with the explanation or findings only.
 - Keep investigation in proportion to the request. For a draft, read only what is needed to write it.
 - Do not build, run tests, or run the API for documentation-only changes.
 - For code changes, build and run the relevant unit tests before reporting the work complete.

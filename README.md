@@ -20,6 +20,8 @@ I will continue to evolve this project as my bandwidth allows. I will keep the m
 
 1. test/BigBooks.IntegrationTest
 
+1. test/DataMaker
+
 <br>
 
 ### BigBooks.API
@@ -87,6 +89,16 @@ I will continue to evolve this project as my bandwidth allows. I will keep the m
   ```
   dotnet test test/BigBooks.IntegrationTest --logger "console;verbosity=detailed"
   ```
+
+<br>
+
+### DataMaker
+
+- Temporary utility which generates random, pseudo-meaningful data, such as names, sentences, and prices.
+- Its purpose is to help populate Resources/BigBooks.db with a larger set of data.
+  - DataMaker only generates values. It does not write to the database.
+- Currently, it is only used by BigBooks.IntegrationTest, to define a new book.
+- DataMaker will be retired once BigBooks.db is sufficiently populated.
 
 <br>
 
