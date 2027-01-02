@@ -1,6 +1,7 @@
 using BigBooks.API.Entities;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -11,6 +12,10 @@ namespace BigBooks.IntegrationTest.Common
 {
     public class BigBookWebAppFactory : WebApplicationFactory<Program>
     {
+        // in-memory SQLite database exists only while this connection is open
+        // each factory has its own connection, thus each test has its own database
+        private readonly SqliteConnection _connection = new("DataSource=:memory:");
+
         /// <summary>
         /// Caller methods are responsible for disposing the returned DbContext
         /// </summary>
@@ -47,10 +52,11 @@ namespace BigBooks.IntegrationTest.Common
                 services.Remove(applicationDbContext);
                 services.RemoveAll<IDbContextOptionsConfiguration<BigBookDbContext>>();
 
-                // build in-memory db context
+                // build SQLite in-memory db context
+                _connection.Open();
                 services.AddDbContextFactory<BigBookDbContext>(options =>
                 {
-                    options.UseInMemoryDatabase("InMemoryTestDb");
+                    options.UseSqlite(_connection);
                 });
 
                 var sp = services.BuildServiceProvider();
@@ -59,13 +65,20 @@ namespace BigBooks.IntegrationTest.Common
                     var scopedServices = scope.ServiceProvider;
                     var dbContext = scopedServices.GetRequiredService<BigBookDbContext>();
 
-                    // force remove any prior data
-                    dbContext.Database.EnsureDeleted();
-                    // Ensure the database is created (for in-memory, this initializes it)
+                    // create tables and load seed data
                     dbContext.Database.EnsureCreated();
-                    dbContext.SaveChanges();
                 }
             });
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            base.Dispose(disposing);
+
+            if (disposing)
+            {
+                _connection.Dispose();
+            }
         }
     }
 }
